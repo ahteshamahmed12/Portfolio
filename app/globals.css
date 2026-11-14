@@ -1,28 +1,107 @@
 @import "tailwindcss";
 
+/* =========================================================
+   THEME TOKENS — "Emerald Canopy" (emerald / lime)
+
+   Every colour in the site resolves through this block.
+   Rebranding = editing the values here, nothing else.
+
+   Single fixed theme: the canvas surfaces are deep forest-green
+   rather than neutral black, so the brand hue carries the whole
+   page and not just the accents.
+   ========================================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Surfaces — green-tinted, never neutral grey.
+     Named `canvas`, not `base`: registering `--color-base` makes Tailwind
+     resolve `text-base` as a colour utility (#06140f) instead of the 1rem
+     font size, which silently paints body copy the same colour as the
+     section behind it. */
+  --canvas: #06140f;
+  --panel: #0b2018;
+
+  /* Text */
+  --ink: #dff7ea;
+  --muted: #8fbfaa;
+  --faint: #6b9482;
+
+  /* Brand */
+  --accent: #10b981;
+  --accent-2: #a3e635;
+  --on-accent: #04140d;
+
+  /* Brand with baked-in alpha. */
+  --accent-soft: rgb(16 185 129 / 0.12);
+  --accent-line: rgb(16 185 129 / 0.34);
+  --accent-glow: rgb(16 185 129 / 0.5);
+
+  /* Neutral hairlines + fills — warm of the brand, not pure grey */
+  --line: rgb(223 247 234 / 0.1);
+  --tint: rgb(255 255 255 / 0.03);
+  --tint-strong: rgb(255 255 255 / 0.06);
+  --edge: rgb(163 230 53 / 0.32);
+
+  /* Ambient page wash — two off-screen radial pools of brand
+     colour behind everything, so the base reads green not black. */
+  --wash-a: rgb(16 185 129 / 0.14);
+  --wash-b: rgb(163 230 53 / 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-accent-glow: var(--accent-glow);
+  --color-on-accent: var(--on-accent);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-tint-strong: var(--tint-strong);
+  --color-edge: var(--edge);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  /* Keep anchor targets clear of the sticky header */
+  scroll-padding-top: 5.5rem;
+}
+
+html,
+body {
+  /* Reveal's left/right entrances start one axis off-position, which
+     pushes a full-width column a few pixels past the viewport at
+     narrow widths. `clip` contains that overflow without creating a
+     scroll container, so the sticky header still resolves against the
+     viewport. */
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Two fixed brand pools sit behind the page; `canvas` alone is very
+     dark, and without the wash it would read as black rather than
+     as deep green. Overridden by the print block below. */
+  background:
+    radial-gradient(60rem 40rem at 12% -8%, var(--wash-a), transparent 62%),
+    radial-gradient(55rem 38rem at 92% 105%, var(--wash-b), transparent 60%),
+    var(--canvas);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Header bottom glow line */
@@ -36,9 +115,9 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(152, 87, 211, 0.3) 25%,
-    rgba(152, 87, 211, 0.6) 50%,
-    rgba(152, 87, 211, 0.3) 75%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 25%,
+    color-mix(in srgb, var(--accent) 60%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 75%,
     transparent 100%
   );
 }
@@ -76,9 +155,9 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(152, 87, 211, 0.3) 25%,
-    rgba(152, 87, 211, 0.6) 50%,
-    rgba(152, 87, 211, 0.3) 75%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 25%,
+    color-mix(in srgb, var(--accent) 60%, transparent) 50%,
+    color-mix(in srgb, var(--accent) 30%, transparent) 75%,
     transparent 100%
   );
 }
@@ -147,11 +226,12 @@ body {
   animation: orb-float 11s ease-in-out 1.5s infinite;
 }
 
-/* Faint grid texture, faded out toward the edges */
+/* Faint grid texture, faded out toward the edges.
+   Drawn from --ink so it tracks the text colour. */
 .hero-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.7) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.7) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--ink) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 70%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
   mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
@@ -199,7 +279,7 @@ body {
 }
 
 .btn-3d:focus-visible {
-  outline: 2px solid rgba(192, 132, 252, 0.8);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -261,11 +341,11 @@ body {
 .hero-spin-ring {
   background: conic-gradient(
     from var(--hero-angle),
-    rgba(152, 87, 211, 0) 0deg,
-    rgba(152, 87, 211, 0.85) 45deg,
-    rgba(192, 132, 252, 1) 80deg,
-    rgba(152, 87, 211, 0) 150deg,
-    rgba(152, 87, 211, 0) 360deg
+    transparent 0deg,
+    color-mix(in srgb, var(--accent) 85%, transparent) 45deg,
+    var(--accent-2) 80deg,
+    transparent 150deg,
+    transparent 360deg
   );
   padding: 1.5px;
   -webkit-mask:
@@ -322,6 +402,13 @@ body {
 
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
+  /* Lucide's `animate-pulse` on section eyebrows and status dots —
+     a global utility, so it needs disarming independently of the
+     named animations below. */
+  .animate-pulse {
+    animation: none !important;
+  }
+
   .hero-fade-up,
   .role-flip,
   .hero-image-pop,
@@ -331,7 +418,12 @@ body {
   .hero-orb,
   .hero-orb-delayed,
   .hero-chip,
-  .skill-tile {
+  .skill-tile,
+  .footer-fade-in,
+  .footer-orb,
+  .footer-orb-delayed,
+  .social-icon,
+  .nav-link {
     animation: none !important;
   }
 
@@ -339,5 +431,16 @@ body {
   .btn-3d:active,
   .hero-tilt:hover {
     transform: none !important;
+  }
+}
+
+/* Printing should cost as little ink as possible and never paint
+   the ambient wash — `background-attachment: fixed` also wraps
+   badly onto a second page. */
+@media print {
+  body {
+    background: #ffffff;
+    background-attachment: scroll;
+    color: #000000;
   }
 }

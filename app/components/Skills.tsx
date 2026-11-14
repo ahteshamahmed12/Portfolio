@@ -114,6 +114,8 @@ const CATEGORIES: Category[] = [
             { name: 'Facebook API', icon: Share2 },
             { name: 'Gmail API', icon: Mail },
             { name: 'LinkedIn API', icon: Briefcase },
+            { name: 'Twilio (VOIP) API', icon: Briefcase },
+            { name: 'SIP(VOIP) API ', icon: Briefcase },
         ],
     },
 
@@ -134,11 +136,11 @@ const Skills = () => {
     return (
         <section
             id="skills"
-            className='relative isolate overflow-hidden bg-[#1A0B2E] text-slate-300'
+            className='relative isolate overflow-hidden bg-canvas text-muted'
         >
             {/* Ambient background orbs — same vocabulary as the hero and footer */}
-            <div className='hero-orb absolute -top-20 right-0 w-80 h-80 bg-[#9857D3]/8 rounded-full blur-[120px] pointer-events-none' />
-            <div className='hero-orb-delayed absolute -bottom-24 -left-16 w-72 h-72 bg-[#c084fc]/6 rounded-full blur-[110px] pointer-events-none' />
+            <div className='hero-orb absolute -top-20 right-0 w-80 h-80 bg-accent-soft rounded-full blur-[120px] pointer-events-none' />
+            <div className='hero-orb-delayed absolute -bottom-24 -left-16 w-72 h-72 bg-accent-2/6 rounded-full blur-[110px] pointer-events-none' />
 
             {/* Subtle grid texture */}
             <div className='absolute inset-0 pointer-events-none opacity-[0.035] hero-grid' />
@@ -147,17 +149,17 @@ const Skills = () => {
 
                 {/* ---------------- Section heading ---------------- */}
                 <div className='hero-fade-up flex flex-col items-center text-center'>
-                    <span className='inline-flex items-center gap-2 rounded-full border border-[#9857D3]/25 bg-[#9857D3]/8 px-4 py-1.5 text-xs font-medium tracking-wide text-[#c084fc]'>
+                    <span className='inline-flex items-center gap-2 rounded-full border border-accent-line bg-accent-soft px-4 py-1.5 text-xs font-medium tracking-wide text-accent-2'>
                         <Sparkles size={13} className='animate-pulse' />
                         Skills
                     </span>
-                    <h2 className='mt-6 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl'>
+                    <h2 className='mt-6 text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-5xl'>
                         My{' '}
-                        <span className='bg-linear-to-r from-[#9857D3] via-[#c084fc] to-[#9857D3] bg-clip-text text-transparent'>
+                        <span className='bg-linear-to-r from-accent via-accent-2 to-accent bg-clip-text text-transparent'>
                             Tech Stack
                         </span>
                     </h2>
-                    <p className='mt-4 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base'>
+                    <p className='mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base'>
                         The tools and frameworks I reach for to design, ship, and scale
                         production AI systems.
                     </p>
@@ -170,29 +172,29 @@ const Skills = () => {
                         return (
                             <div
                                 key={category.title}
-                                className='hero-fade-up relative overflow-hidden rounded-4xl border border-white/10 bg-linear-to-br from-white/6 to-white/2 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-[#9857D3]/25 sm:p-7'
+                                className='hero-fade-up relative overflow-hidden rounded-4xl border border-line bg-linear-to-br from-tint-strong to-tint p-6 backdrop-blur-sm transition-colors duration-300 hover:border-accent-line sm:p-7'
                                 style={{ animationDelay: `${120 + categoryIndex * 90}ms` }}
                             >
                                 {/* Inner top light line */}
-                                <div className='absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/25 to-transparent' />
+                                <div className='absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-edge to-transparent' />
 
                                 {/* Box header */}
                                 <div className='flex items-start gap-4'>
-                                    <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#9857D3]/30 bg-[#9857D3]/12 text-[#c084fc]'>
+                                    <span className='flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent-line bg-accent-soft text-accent-2'>
                                         <CategoryIcon size={20} />
                                     </span>
                                     <div>
-                                        <h3 className='text-lg font-semibold text-white'>
+                                        <h3 className='text-lg font-semibold text-ink'>
                                             {category.title}
                                         </h3>
-                                        <p className='mt-1 text-sm leading-relaxed text-slate-400'>
+                                        <p className='mt-1 text-sm leading-relaxed text-muted'>
                                             {category.description}
                                         </p>
                                     </div>
                                 </div>
 
                                 {/* Divider */}
-                                <div className='my-5 h-px bg-linear-to-r from-transparent via-white/8 to-transparent' />
+                                <div className='my-5 h-px bg-linear-to-r from-transparent via-line to-transparent' />
 
                                 {/* Tool tiles */}
                                 <div className='flex flex-wrap gap-2.5'>
@@ -201,18 +203,18 @@ const Skills = () => {
                                         return (
                                             <div
                                                 key={tool.name}
-                                                className='skill-tile group/tool relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/8 bg-white/3 px-3.5 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#9857D3]/40 hover:bg-[#9857D3]/10'
+                                                className='skill-tile group/tool relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-line bg-tint px-3.5 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-line hover:bg-accent-soft'
                                                 style={{
                                                     animationDelay: `${220 + categoryIndex * 90 + toolIndex * 60}ms`,
                                                 }}
                                             >
                                                 {/* Hover glow behind tile */}
-                                                <span className='absolute inset-0 -z-10 bg-[#9857D3]/0 blur-lg transition-all duration-300 group-hover/tool:bg-[#9857D3]/15' />
+                                                <span className='absolute inset-0 -z-10 bg-accent-soft/0 blur-lg transition-all duration-300 group-hover/tool:bg-accent-soft' />
 
-                                                <span className='shrink-0 text-[#9857D3] transition-colors duration-300 group-hover/tool:text-[#c084fc]'>
+                                                <span className='shrink-0 text-accent transition-colors duration-300 group-hover/tool:text-accent-2'>
                                                     <ToolIcon size={16} />
                                                 </span>
-                                                <span className='text-sm font-medium text-slate-200 transition-colors duration-300 group-hover/tool:text-white'>
+                                                <span className='text-sm font-medium text-ink transition-colors duration-300 group-hover/tool:text-accent-2'>
                                                     {tool.name}
                                                 </span>
                                             </div>

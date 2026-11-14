@@ -1,6 +1,5 @@
 "use client";
 
-import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
 import {
     Code,
@@ -13,9 +12,12 @@ import {
     Send,
 } from 'lucide-react';
 
+const CONTACT_EMAIL = 'ahteshamahmed402@gmail.com';
+
 interface SocialLink {
     name: string;
     href: string;
+    external: boolean;
     icon: React.ReactNode;
 }
 
@@ -25,17 +27,18 @@ interface FooterLink {
 }
 
 const Footer = () => {
-    const [currentYear, setCurrentYear] = useState(2024);
+    const [currentYear, setCurrentYear] = useState(2025);
 
     useEffect(() => {
-        setCurrentYear(new Date().getFullYear());
+        // Deferred to avoid Next.js "unstable value" prerender error.
+        // queueMicrotask satisfies react-hooks/set-state-in-effect.
+        queueMicrotask(() => setCurrentYear(new Date().getFullYear()));
     }, []);
 
     const socialLinks: SocialLink[] = [
-        { name: 'GitHub', href: 'https://github.com/ahteshamahmed12', icon: <Code size={20} /> },
-        { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ahtesham-ahmed-qadri-a7574125a/', icon: <Briefcase size={20} /> },
-        
-        { name: 'Email', href: 'ahteshamahmed402@gmail.com', icon: <Mail size={20} /> },
+        { name: 'GitHub', href: 'https://github.com/ahteshamahmed12', external: true, icon: <Code size={20} /> },
+        { name: 'LinkedIn', href: 'https://www.linkedin.com/in/ahtesham-ahmed-qadri-a7574125a/', external: true, icon: <Briefcase size={20} /> },
+        { name: 'Email', href: `mailto:${CONTACT_EMAIL}`, external: false, icon: <Mail size={20} /> },
     ];
 
     const quickLinks: FooterLink[] = [
@@ -47,19 +50,15 @@ const Footer = () => {
         { name: 'Contact', href: '#contact' },
     ];
 
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
     return (
-        <footer className='relative bg-[#1A0B2E] text-slate-300 overflow-hidden'>
+        <footer className='relative bg-canvas text-muted overflow-hidden'>
 
             {/* Top glow line — mirrors header's bottom glow */}
             <div className='footer-glow-top' />
 
             {/* Ambient background orbs */}
-            <div className='absolute top-10 -left-20 w-72 h-72 bg-[#9857D3]/4 rounded-full blur-[100px] pointer-events-none footer-orb' />
-            <div className='absolute bottom-10 -right-20 w-60 h-60 bg-[#c084fc]/3 rounded-full blur-[80px] pointer-events-none footer-orb-delayed' />
+            <div className='absolute top-10 -left-20 w-72 h-72 bg-accent-soft rounded-full blur-[100px] pointer-events-none footer-orb' />
+            <div className='absolute bottom-10 -right-20 w-60 h-60 bg-accent-2/6 rounded-full blur-[80px] pointer-events-none footer-orb-delayed' />
 
             {/* Main footer content */}
             <div className='relative z-10 max-w-6xl mx-auto px-6 pt-16 pb-8'>
@@ -67,12 +66,12 @@ const Footer = () => {
 
                     {/* Brand column */}
                     <div className='footer-fade-in space-y-5'>
-                        <Link href="#home" className='group inline-block'>
-                            <h2 className='text-2xl font-bold text-white transition-all duration-500 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-[#9857D3] group-hover:via-[#c084fc] group-hover:to-[#9857D3]'>
+                        <a href="#home" className='group inline-block'>
+                            <h2 className='text-2xl font-bold text-ink transition-all duration-500 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-linear-to-r group-hover:from-accent group-hover:via-accent-2 group-hover:to-accent'>
                                 Ahtesham Ahmed
                             </h2>
-                        </Link>
-                        <p className='text-sm text-slate-400 leading-relaxed max-w-xs'>
+                        </a>
+                        <p className='text-sm text-muted leading-relaxed max-w-xs'>
                             Crafting digital experiences with clean code and creative design. Always learning, always building.
                         </p>
 
@@ -82,15 +81,16 @@ const Footer = () => {
                                 <a
                                     key={social.name}
                                     href={social.href}
-                                    target='_blank'
-                                    rel='noopener noreferrer'
+                                    {...(social.external
+                                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                                        : {})}
                                     aria-label={social.name}
-                                    className='social-icon group relative w-10 h-10 flex items-center justify-center rounded-xl border border-white/8 bg-white/3 text-slate-400 transition-all duration-300 hover:text-white hover:border-[#9857D3]/40 hover:bg-[#9857D3]/10 hover:scale-110 hover:-translate-y-0.5'
+                                    className='social-icon group relative w-10 h-10 flex items-center justify-center rounded-xl border border-line bg-tint text-muted transition-all duration-300 hover:text-ink hover:border-accent-line hover:bg-accent-soft hover:scale-110 hover:-translate-y-0.5'
                                     style={{ animationDelay: `${index * 80}ms` }}
                                 >
                                     {social.icon}
                                     {/* Glow behind icon */}
-                                    <span className='absolute inset-0 rounded-xl bg-[#9857D3]/0 blur-lg transition-all duration-300 group-hover:bg-[#9857D3]/20 -z-10' />
+                                    <span className='absolute inset-0 rounded-xl bg-accent-soft/0 blur-lg transition-all duration-300 group-hover:bg-accent-soft -z-10' />
                                 </a>
                             ))}
                         </div>
@@ -98,25 +98,25 @@ const Footer = () => {
 
                     {/* Quick Links column */}
                     <div className='footer-fade-in' style={{ animationDelay: '150ms' }}>
-                        <h3 className='text-sm font-semibold text-white uppercase tracking-widest mb-5 flex items-center gap-2'>
-                            <span className='w-8 h-px bg-linear-to-r from-[#9857D3] to-transparent' />
+                        <h3 className='text-sm font-semibold text-ink uppercase tracking-widest mb-5 flex items-center gap-2'>
+                            <span className='w-8 h-px bg-linear-to-r from-accent to-transparent' />
                             Quick Links
                         </h3>
                         <ul className='space-y-3'>
                             {quickLinks.map((link, index) => (
                                 <li key={link.name}>
-                                    <Link
+                                    <a
                                         href={link.href}
-                                        className='group flex items-center gap-2 text-sm text-slate-400 transition-all duration-300 hover:text-white hover:translate-x-1'
+                                        className='group flex items-center gap-2 text-sm text-muted transition-all duration-300 hover:text-ink hover:translate-x-1'
                                         style={{ transitionDelay: `${index * 30}ms` }}
                                     >
-                                        <span className='w-0 h-px bg-[#9857D3] transition-all duration-300 group-hover:w-3 rounded-full' />
+                                        <span className='w-0 h-px bg-accent transition-all duration-300 group-hover:w-3 rounded-full' />
                                         {link.name}
                                         <ArrowUpRight
                                             size={12}
                                             className='opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-60 group-hover:translate-x-0'
                                         />
-                                    </Link>
+                                    </a>
                                 </li>
                             ))}
                         </ul>
@@ -124,29 +124,33 @@ const Footer = () => {
 
                     {/* Contact column */}
                     <div className='footer-fade-in' style={{ animationDelay: '300ms' }}>
-                        <h3 className='text-sm font-semibold text-white uppercase tracking-widest mb-5 flex items-center gap-2'>
-                            <span className='w-8 h-px bg-linear-to-r from-[#9857D3] to-transparent' />
+                        <h3 className='text-sm font-semibold text-ink uppercase tracking-widest mb-5 flex items-center gap-2'>
+                            <span className='w-8 h-px bg-linear-to-r from-accent to-transparent' />
                             Get In Touch
                         </h3>
                         <ul className='space-y-4'>
-                            <li className='group flex items-start gap-3 text-sm text-slate-400 transition-colors duration-300 hover:text-slate-300'>
-                                <Mail size={16} className='mt-0.5 text-[#9857D3]/60 transition-colors duration-300 group-hover:text-[#9857D3]' />
-                                <span>ahteshamahmed402@gmail.com</span>
+                            <li className='group flex items-start gap-3 text-sm text-muted transition-colors duration-300 hover:text-ink'>
+                                <Mail size={16} className='mt-0.5 text-accent/60 transition-colors duration-300 group-hover:text-accent' />
+                                <a href={`mailto:${CONTACT_EMAIL}`} className='hover:underline underline-offset-4'>
+                                    {CONTACT_EMAIL}
+                                </a>
                             </li>
-                            <li className='group flex items-start gap-3 text-sm text-slate-400 transition-colors duration-300 hover:text-slate-300'>
-                                <Phone size={16} className='mt-0.5 text-[#9857D3]/60 transition-colors duration-300 group-hover:text-[#9857D3]' />
-                                <span>+92 318 2158057</span>
+                            <li className='group flex items-start gap-3 text-sm text-muted transition-colors duration-300 hover:text-ink'>
+                                <Phone size={16} className='mt-0.5 text-accent/60 transition-colors duration-300 group-hover:text-accent' />
+                                <a href='tel:+923182158057' className='hover:underline underline-offset-4'>
+                                    +92 318 2158057
+                                </a>
                             </li>
-                            <li className='group flex items-start gap-3 text-sm text-slate-400 transition-colors duration-300 hover:text-slate-300'>
-                                <MapPin size={16} className='mt-0.5 text-[#9857D3]/60 transition-colors duration-300 group-hover:text-[#9857D3]' />
+                            <li className='group flex items-start gap-3 text-sm text-muted transition-colors duration-300 hover:text-ink'>
+                                <MapPin size={16} className='mt-0.5 text-accent/60 transition-colors duration-300 group-hover:text-accent' />
                                 <span>Karachi, Pakistan</span>
                             </li>
                         </ul>
 
                         {/* Mini CTA */}
                         <a
-                            href='mailto:hello@example.com'
-                            className='group inline-flex items-center gap-2 mt-6 px-5 py-2.5 text-sm font-medium rounded-xl border border-[#9857D3]/30 bg-[#9857D3]/8 text-[#c084fc] transition-all duration-300 hover:bg-[#9857D3]/20 hover:border-[#9857D3]/50 hover:shadow-[0_0_20px_rgba(152,87,211,0.15)] hover:scale-[1.02]'
+                            href={`mailto:${CONTACT_EMAIL}`}
+                            className='group inline-flex items-center gap-2 mt-6 px-5 py-2.5 text-sm font-medium rounded-xl border border-accent-line bg-accent-soft text-accent-2 transition-all duration-300 hover:bg-accent/20 hover:border-accent/50 hover:shadow-[0_0_20px_var(--accent-glow)] hover:scale-[1.02]'
                         >
                             <Send size={14} className='transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />
                             Say Hello
@@ -155,26 +159,26 @@ const Footer = () => {
                 </div>
 
                 {/* Divider */}
-                <div className='mt-14 mb-6 h-px bg-linear-to-r from-transparent via-white/8 to-transparent' />
+                <div className='mt-14 mb-6 h-px bg-linear-to-r from-transparent via-line to-transparent' />
 
                 {/* Bottom bar */}
-                <div className='flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500'>
+                <div className='flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-faint'>
                     <p className='flex items-center gap-1.5'>
                         © {currentYear} Ahtesham Ahmed. Built with
-                        <Heart size={12} className='text-[#9857D3] animate-pulse' />
+                        <Heart size={12} className='text-accent animate-pulse' />
                     </p>
-                    <button
-                        onClick={scrollToTop}
-                        className='group flex items-center gap-2 text-slate-500 transition-all duration-300 hover:text-[#c084fc]'
+                    <a
+                        href='#home'
+                        className='group flex items-center gap-2 text-faint transition-all duration-300 hover:text-accent-2'
                         aria-label='Back to top'
                     >
                         Back to top
-                        <span className='flex items-center justify-center w-6 h-6 rounded-md border border-white/8 bg-white/3 transition-all duration-300 group-hover:border-[#9857D3]/30 group-hover:bg-[#9857D3]/10 group-hover:-translate-y-0.5'>
+                        <span className='flex items-center justify-center w-6 h-6 rounded-lg border border-line bg-tint transition-all duration-300 group-hover:border-accent-line group-hover:bg-accent-soft group-hover:-translate-y-0.5'>
                             <svg width="10" height="10" viewBox="0 0 10 10" fill="none" className='transition-transform duration-300 group-hover:-translate-y-0.5'>
                                 <path d="M5 8V2M5 2L2 5M5 2L8 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                         </span>
-                    </button>
+                    </a>
                 </div>
             </div>
         </footer>
