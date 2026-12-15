@@ -1,156 +1,128 @@
-"use client";
+import type { CSSProperties } from "react";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import CountUp from "./CountUp";
+import NeuralSphere from "./NeuralSphere";
 
-import  { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { ArrowUpRight, Briefcase, Sparkles } from 'lucide-react';
+const LINKEDIN_URL = "https://www.linkedin.com/in/ahtesham-ahmed-qadri-a7574125a/";
+const GITHUB_URL = "https://github.com/ahteshamahmed12";
+const RESUME_URL = "/Ahtesham_Ahmed_Resume.pdf";
 
-/* ---------------------------------------------------------------
-   Edit these two values to personalise the hero
-   --------------------------------------------------------------- */
-const LINKEDIN_URL = 'https://www.linkedin.com/in/ahtesham-ahmed-qadri-a7574125a/';
-const ROLES = ['Agentic AI Engineer', 'Forward Deployed Engineer','Full Stack AI Engineer'];
+/* Headline figures, all taken from the CV. */
+const STATS = [
+  { value: "5+", label: "Production apps shipped for clients" },
+  { value: "3", label: "Active clients at Meblost" },
+  { value: "60%", label: "Faster DB queries for a client" },
+  { value: "6 mo", label: "Teaching AI & web development" },
+];
 
-const Hero = () => {
-    const [roleIndex, setRoleIndex] = useState(0);
+/* Capability chips floating around the 3D globe. Positions are
+   percentages of the scene box. */
+const CHIPS = [
+  { text: "RAG · pgvector", pos: "left-[2%] top-[18%]", d: 0 },
+  { text: "MCP tool servers", pos: "right-[0%] top-[10%]", d: 900 },
+  { text: "Claude Agent SDK", pos: "right-[4%] bottom-[24%]", d: 1800 },
+  { text: "Voice & WhatsApp agents", pos: "left-[0%] bottom-[12%]", d: 2700 },
+];
 
-    // Cycle the job titles one after the other
-    useEffect(() => {
-        const id = setInterval(() => {
-            setRoleIndex((i) => (i + 1) % ROLES.length);
-        }, 2800);
-        return () => clearInterval(id);
-    }, []);
+const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-    return (
-        <section
-            id="home"
-            className='relative isolate overflow-hidden bg-canvas text-muted'
-        >
-            {/* Ambient background orbs — same vocabulary as the footer */}
-            <div className='hero-orb absolute -top-24 -left-24 w-80 h-80 bg-accent-soft rounded-full blur-[120px] pointer-events-none' />
-            <div className='hero-orb-delayed absolute top-1/3 -right-24 w-72 h-72 bg-accent-2/6 rounded-full blur-[110px] pointer-events-none' />
-            <div className='absolute bottom-0 left-1/3 w-96 h-40 bg-accent/5 rounded-full blur-[100px] pointer-events-none' />
+const Hero = () => (
+  <section id="home" className="relative px-6 pb-16 pt-10 sm:pt-14 lg:pb-24 lg:pt-16">
+    <div className="mx-auto max-w-6xl">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
+        {/* Intro */}
+        <div className="relative z-10 lg:col-span-7">
+          <p className="enter inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/60 px-3 py-1.5 font-mono text-xs text-muted backdrop-blur">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink opacity-50 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-ink" />
+            </span>
+            Available for onsite work · Karachi, PK
+          </p>
 
-            {/* Subtle grid texture */}
-            <div className='absolute inset-0 pointer-events-none opacity-[0.035] hero-grid' />
+          <p className="enter mt-8 font-mono text-sm text-faint" style={delay(60)}>
+            <span className="text-ink">~/</span>ahtesham-ahmed <span className="text-ink">$</span> whoami
+          </p>
 
-            <div className='relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-14 px-6 py-16 lg:flex-row lg:items-center lg:gap-10 lg:py-24'>
+          <h1 className="mt-3 text-5xl font-semibold leading-[0.95] tracking-[-0.05em] text-ink sm:text-7xl lg:text-[5.5rem]">
+            <span className="rise-mask">
+              <span className="rise" style={delay(120)}>Agentic AI</span>
+            </span>
+            <span className="rise-mask">
+              <span className="rise" style={delay(220)}>
+                <span className="shimmer">Engineer.</span>
+              </span>
+            </span>
+          </h1>
 
-                {/* ---------------- LEFT — Intro (w-1/2) ---------------- */}
-                <div className='hero-fade-up w-full lg:w-1/2'>
-                    {/* Eyebrow badge */}
-                    <span className='inline-flex items-center gap-2 rounded-full border border-accent-line bg-accent-soft px-4 py-1.5 text-xs font-medium tracking-wide text-accent-2'>
-                        <Sparkles size={13} className='animate-pulse' />
-                        Founder · Meblost AI Automation
-                    </span>
+          <p className="enter mt-6 text-lg font-medium tracking-tight text-ink sm:text-xl" style={delay(320)}>
+            Ahtesham Ahmed <span className="text-faint">— full-stack developer building LLM systems that ship.</span>
+          </p>
 
-                    {/* Greeting */}
-                    <h1 className='mt-6 text-4xl font-bold leading-[1.1] text-ink sm:text-5xl lg:text-6xl'>
-                        Hi, I&apos;m{' '}
-                        <span className='bg-linear-to-r from-accent via-accent-2 to-accent bg-clip-text text-transparent'>
-                            Ahtesham Ahmed
-                        </span>
-                    </h1>
+          <p className="enter mt-4 max-w-xl text-base leading-relaxed text-muted" style={delay(400)}>
+            I design and deploy production AI end to end: Claude and OpenAI
+            agents with RAG, tool use and MCP, served by FastAPI and Python
+            backends and fronted by Next.js and TypeScript. I own a feature
+            from schema design to deployment.
+          </p>
 
-                    {/* Rotating role — one title at a time */}
-                    <div className='mt-5 flex min-h-11 flex-wrap items-baseline gap-x-3 gap-y-1 sm:min-h-12' aria-live="polite" aria-atomic="true">
-                        <span className='text-lg font-medium text-muted sm:text-xl'>
-                            A
-                        </span>
-                        <span
-                            
-                            className='role-flip inline-block bg-linear-to-r from-accent via-accent-2 to-accent bg-clip-text text-2xl font-bold text-transparent sm:text-3xl'
-                        >
-                            {ROLES[roleIndex]}
-                        </span>
-                    </div>
+          <div className="enter mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={delay(480)}>
+            <a href="#projects" className="btn btn-primary group">
+              View projects
+              <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+            <a href={RESUME_URL} download className="btn btn-secondary group">
+              <Download size={15} className="transition-transform duration-300 group-hover:translate-y-0.5" />
+              Download CV
+            </a>
+          </div>
 
-                    
+          <p className="enter mt-7 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-faint" style={delay(560)}>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link group inline-flex items-center gap-1">
+              LinkedIn
+              <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="link group inline-flex items-center gap-1">
+              GitHub
+              <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <span className="hidden sm:inline">Founder, Meblost · Expert Tier, AfterQuery</span>
+          </p>
+        </div>
 
-                    {/* Description */}
-                    <p className='mt-6 max-w-xl text-sm leading-relaxed  sm:text-base text-ink '>
-                    I&apos;m a full-stack AI engineer or Forward Deployed Engineer specializing in AI-powered products, from
-                    LLM-driven automations to voice and chat assistants. I build end to end:
-                    Next.js and TypeScript frontends, Python + FastAPI backends with PostgreSQL database
-                    , and agent workflows
-                    with the OpenAI and Claude Agent SDKs. The result is production-ready,
-                    scalable software for industries, productivity, and business teams.
-                    </p>
+        {/* 3D scene */}
+        <div className="enter relative mx-auto aspect-square w-full max-w-md lg:col-span-5 lg:max-w-none" style={delay(200)}>
+          {/* Concentric guide circles behind the globe */}
+          <div className="pointer-events-none absolute inset-[6%] rounded-full border border-dashed border-line-strong spin-slow" aria-hidden="true" />
+          <div className="pointer-events-none absolute inset-[20%] rounded-full border border-line" aria-hidden="true" />
+          <NeuralSphere className="absolute inset-0" />
+          {CHIPS.map((chip) => (
+            <span key={chip.text} className={`chip float absolute hidden sm:inline-flex ${chip.pos}`} style={delay(chip.d)} aria-hidden="true">
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+              {chip.text}
+            </span>
+          ))}
+          <p className="absolute bottom-0 left-1/2 -translate-x-1/2 font-mono text-[10px] uppercase tracking-[0.2em] text-faint" aria-hidden="true">
+            Move your cursor
+          </p>
+        </div>
+      </div>
 
-                    {/* ---------------- Buttons ---------------- */}
-                    <div className='mt-9 flex flex-col gap-4 sm:flex-row sm:items-center'>
-                        {/* Primary — View My Projects */}
-                        <a
-                            href='#projects'
-                            className='btn-3d group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-linear-to-r from-accent to-accent-2 px-7 py-3.5 text-sm font-semibold text-on-accent shadow-[0_8px_30px_-8px_var(--accent-glow)]'
-                        >
-                            {/* Sheen sweep on hover */}
-                            <span className='absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full' />
-                            <span className='relative z-10'>View My Projects</span>
-                            <ArrowUpRight
-                                size={17}
-                                className='relative z-10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
-                            />
-                        </a>
-
-                        {/* Secondary — Connect on LinkedIn */}
-                        <a
-                            href={LINKEDIN_URL}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            className='btn-3d group inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-tint px-7 py-3.5 text-sm font-semibold text-ink backdrop-blur-sm transition-colors duration-300 hover:border-accent-line hover:bg-accent-soft hover:text-ink'
-                        >
-                            <Briefcase
-                                size={17}
-                                className='text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110'
-                            />
-                            Connect on LinkedIn
-                        </a>
-                    </div>
-                </div>
-
-                {/* ---------------- RIGHT — Image (w-1/2) ---------------- */}
-                <div
-                    className='hero-fade-up w-full lg:w-1/2 flex justify-center lg:justify-end'
-                    style={{ animationDelay: '150ms' }}
-                >
-                    <div className='hero-float relative w-[78%] max-w-105 sm:w-[65%] lg:w-full'>
-                        {/* Glow ring behind the card */}
-                        <div className='absolute inset-0 -z-10 rounded-4xl bg-accent-glow blur-3xl hero-glow-pulse' />
-
-                        {/* Rotating conic border */}
-                        <div className='hero-spin-ring absolute inset-[-1.5px] -z-10 rounded-4xl' />
-
-                        {/* 3D tilt card */}
-                        <div className='hero-tilt group relative aspect-square overflow-hidden rounded-4xl border border-line bg-linear-to-br from-tint-strong to-tint backdrop-blur-sm'>
-                            {/* Inner top light */}
-                            <div className='absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-edge to-transparent' />
-
-                            {/* Image */}
-                            <Image
-                                src='/myimage.png'
-                                alt='Ahtesham Ahmed'
-                                fill
-                                sizes='(max-width: 1024px) 70vw, 420px'
-                                preload
-                                className='scale-95 object-contain transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-100 hero-image-pop'
-                            />
-                        </div>
-
-                        {/* Floating accent chip */}
-                        <div className='absolute -bottom-4 -left-4 hidden sm:flex items-center gap-2 rounded-xl border border-line bg-canvas/90 px-4 py-2.5 text-xs font-medium text-muted backdrop-blur-xl shadow-[0_8px_30px_-10px_rgb(0_0_0/0.5)] hero-chip'>
-                            <span className='relative flex h-2 w-2'>
-                                <span className='absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70' />
-                                <span className='relative inline-flex h-2 w-2 rounded-full bg-emerald-400' />
-                            </span>
-                            Open to opportunities
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-    );
-};
+      {/* Stat strip */}
+      <dl className="enter mt-14 grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-line gap-px lg:mt-16 lg:grid-cols-4" style={delay(650)}>
+        {STATS.map((stat) => (
+          <div key={stat.label} className="cell group flex flex-col-reverse justify-end gap-2 bg-surface p-5 sm:p-6">
+            <dt className="font-mono text-xs leading-snug text-faint transition-colors duration-300 group-hover:text-muted">
+              {stat.label}
+            </dt>
+            <dd className="text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+              <CountUp value={stat.value} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
 
 export default Hero;

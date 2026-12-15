@@ -1,113 +1,117 @@
-"use client";
-
-import { User, Sparkles, Building2, Rocket } from "lucide-react";
+import Image from "next/image";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
 const FACTS = [
-  { label: "Role", value: "AI Engineer" },
-  { label: "Company", value: "Level 3 BOS " },
-  { label: "Focus", value: "LLM apps & agents" },
+  { label: "Role", value: "Full-stack & agentic AI engineer" },
+  { label: "Currently", value: "AfterQuery (Expert Tier) · Meblost" },
+  { label: "Studying", value: "BBIT, Virtual University of Pakistan" },
+  { label: "Certifying", value: "Agentic AI Engineering, GIAIC" },
   { label: "Based in", value: "Karachi, Pakistan" },
+  { label: "Availability", value: "Open to onsite work" },
 ];
 
 const PRINCIPLES = [
   {
-    icon: Sparkles,
     title: "AI that ships",
-    body: "Prototype to production — evaluation, guardrails and cost control, not just a demo notebook.",
+    body: "Prototype to production: evaluation, guardrails and cost control, not just a demo notebook.",
   },
   {
-    icon: Building2,
     title: "Full ownership",
     body: "Schema, API, interface and deploy. One person accountable for the whole vertical slice.",
   },
   {
-    icon: Rocket,
     title: "Built to last",
     body: "Typed end to end, observable by default, and easy for the next engineer to pick up.",
   },
 ];
 
 const About = () => (
-  <section id="about" className="relative scroll-mt-24 px-6 py-24">
+  <section id="about" className="scroll-mt-16 px-6 py-20 sm:py-28">
     <div className="mx-auto max-w-6xl">
       <SectionHeading
-        eyebrow="About Me"
-        icon={User}
-        title="The engineer"
-        highlight="behind the work"
-        description="I build AI-powered products end to end — and I care as much about the interface as the inference."
+        index="07"
+        eyebrow="About"
+        title="The engineer behind the work"
       />
 
-      <div className="mt-16 grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-14">
-        {/* Narrative */}
-        <Reveal direction="left" className="space-y-5 text-sm leading-relaxed text-muted sm:text-base">
-          <p>
-            I&apos;m <span className="font-semibold text-ink">Ahtesham Ahmed</span>, a
-            full-stack AI engineer and AI Engineer at Level 3 BOS{" "}
-            <span className="font-semibold text-ink">Meblost</span>. I work where
-            product engineering meets applied AI — turning a rough idea into
-            something a real team can rely on.
-          </p>
-          <p>
-            My default stack is{" "}
-            <span className="text-ink">Next.js</span> and{" "}
-            <span className="text-ink">TypeScript</span> on the front end,{" "}
-            <span className="text-ink">Python</span> and{" "}
-            <span className="text-ink">FastAPI</span> behind it, and{" "}
-            <span className="text-ink">Node.JS</span> behind it, and{" "}
-            <span className="text-ink">PostgreSQL</span> underneath. On the AI
-            side I build agent workflows with the OpenAI and Claude Agent SDKs —
-            RAG pipelines, voice and chat assistants, and the automation glue
-            that connects them to everything else.
-          </p>
-          <p>
-            I like problems that are still fuzzy: the ones where the hard part
-            isn&apos;t the code but working out what should actually be built.
-            Then building it properly.
-          </p>
+      <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+        {/* Portrait: 3D tilt card with a floating caption */}
+        <Reveal className="md:col-span-5 lg:col-span-3">
+          <figure className="tilt group relative mx-auto max-w-xs overflow-hidden rounded-2xl border border-line-strong bg-surface p-2 md:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-sunken">
+              <Image
+                src="/myimage.png"
+                alt="Portrait of Ahtesham Ahmed"
+                fill
+                sizes="(max-width: 768px) 320px, 300px"
+                className="object-cover grayscale transition-all duration-700 ease-(--ease-smooth) group-hover:scale-[1.04] group-hover:grayscale-0"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,var(--canvas),transparent_45%)] opacity-80" aria-hidden="true" />
+            </div>
+            <figcaption className="pop absolute inset-x-5 bottom-5 flex items-center justify-between gap-3">
+              <span className="chip">
+                <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
+                Ahtesham Ahmed
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink">Karachi</span>
+            </figcaption>
+          </figure>
+        </Reveal>
 
-          {/* Fact grid */}
-          <dl className="grid grid-cols-2 gap-4 pt-3">
+        {/* Narrative */}
+        <Reveal className="space-y-5 text-base leading-relaxed text-muted sm:text-lg md:col-span-7 lg:col-span-5">
+          <p>
+            I&apos;m <span className="font-medium text-ink">Ahtesham Ahmed</span>, a
+            full-stack developer and agentic AI engineer. I founded{" "}
+            <span className="font-medium text-ink">Meblost</span>, where I&apos;ve
+            delivered 5+ production apps for paying clients. I&apos;m also an
+            expert-tier engineer at{" "}
+            <span className="font-medium text-ink">AfterQuery</span>.
+          </p>
+          <p>
+            My default stack is Next.js and TypeScript on the front end,
+            Python and FastAPI behind it, and PostgreSQL with Redis underneath,
+            all shipped with Docker. On the AI side I build agents with the
+            OpenAI and Claude Agent SDKs: RAG pipelines, MCP tool use, WhatsApp
+            and voice assistants, and the automation glue that connects them to
+            everything else.
+          </p>
+          <p>
+            I&apos;ve also spent 6 months teaching AI and web development. I like
+            problems that are still fuzzy, where the hard part isn&apos;t the
+            code but working out what should actually be built. Then I build it
+            properly.
+          </p>
+        </Reveal>
+
+        {/* Facts table */}
+        <Reveal delay={80} className="md:col-span-12 lg:col-span-4">
+          <dl className="border-t border-line">
             {FACTS.map((fact) => (
-              <div
-                key={fact.label}
-                className="rounded-xl border border-line bg-tint px-4 py-3 transition-colors duration-300 hover:border-accent-line"
-              >
-                <dt className="text-[11px] font-medium uppercase tracking-widest text-faint">
-                  {fact.label}
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-ink">
-                  {fact.value}
-                </dd>
+              <div key={fact.label} className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-line py-3">
+                <dt className="label pt-0.5">{fact.label}</dt>
+                <dd className="text-sm text-ink">{fact.value}</dd>
               </div>
             ))}
           </dl>
         </Reveal>
-
-        {/* Principles */}
-        <div className="space-y-4">
-          {PRINCIPLES.map((item, index) => (
-            <Reveal key={item.title} direction="right" delay={index * 100}>
-              <div className="group relative flex gap-4 overflow-hidden rounded-2xl border border-line bg-panel/60 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-accent-line hover:shadow-[0_18px_44px_-24px_var(--accent-glow)]">
-                <span className="pointer-events-none absolute inset-y-0 left-0 w-px bg-linear-to-b from-transparent via-accent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent-line bg-accent-soft text-accent-2 transition-transform duration-500 group-hover:scale-110">
-                  <item.icon size={19} />
-                </span>
-                <div>
-                  <h3 className="text-base font-semibold text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                    {item.body}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </div>
+
+      {/* Principles */}
+      <ol className="mt-16 grid grid-cols-1 gap-3 md:grid-cols-3">
+        {PRINCIPLES.map((item, index) => (
+          <Reveal key={item.title} as="li" delay={index * 60} className="cell tilt overflow-hidden rounded-2xl border border-line bg-surface p-7 hover:border-line-strong">
+            <p className="font-mono text-xs text-accent-ink">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            <h3 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-ink">
+              {item.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
+          </Reveal>
+        ))}
+      </ol>
     </div>
   </section>
 );

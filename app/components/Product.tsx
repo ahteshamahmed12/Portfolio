@@ -1,129 +1,93 @@
-"use client";
-
-import { Package, Check, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
+import CountUp from "./CountUp";
 
-/* PLACEHOLDER CONTENT — replace copy, price and the CTA target with
-   the real product details when they're settled. */
+/* Figures come straight from the CV. Keep them in sync with it. */
 const FEATURES = [
-  "Realtime voice + chat interface",
-  "Pluggable RAG knowledge base",
-  "Role-based team workspaces",
-  "Usage analytics and cost controls",
+  "End-to-end ownership: scope, proposal, build and deployment",
+  "AI-powered digital workers that take on real business tasks",
+  "Production websites averaging 95+ Lighthouse scores",
+  "Performance work, such as cutting one client's PostgreSQL query times by 60%",
 ];
 
 const METRICS = [
-  { value: "99.9%", label: "Uptime target" },
-  { value: "<400ms", label: "Median response" },
-  { value: "24/7", label: "Agent availability" },
+  { value: "5+", label: "Production apps" },
+  { value: "3", label: "Active clients" },
+  { value: "60%", label: "Faster DB queries" },
+  { value: "95+", label: "Avg. Lighthouse" },
 ];
 
+const STACK = ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Redis", "Docker", "Claude & OpenAI Agents"];
+
 const Product = () => (
-  <section id="product" className="relative scroll-mt-24 px-6 py-24">
+  <section id="product" className="scroll-mt-16 px-6 py-20 sm:py-28">
     <div className="mx-auto max-w-6xl">
       <SectionHeading
-        eyebrow="Product"
-        icon={Package}
-        title="What I'm"
-        highlight="building now"
-        description="An AI assistant platform — the flagship product coming out of Meblost."
+        index="04"
+        eyebrow="Meblost"
+        title="What I'm building now"
+        description="Meblost is my own practice. I build websites and AI-powered digital workers for clients, from scope to deployment."
       />
 
-      <Reveal delay={80} className="mt-16">
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-panel/70 p-8 backdrop-blur-sm sm:p-12">
-          {/* Ambient brand glow */}
-          <span className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-soft blur-[90px]" />
-          <span className="pointer-events-none absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-accent-2/6 blur-[80px]" />
-          <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-edge to-transparent" />
+      <Reveal delay={60} className="mt-12 overflow-hidden rounded-2xl border border-line bg-line">
+        <div className="grid grid-cols-1 gap-px lg:grid-cols-2">
+          {/* Pitch */}
+          <div className="flex flex-col bg-surface p-7 sm:p-10">
+            <p className="meta flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              Since Jan 2024 · Taking clients
+            </p>
+            <h3 className="mt-5 text-2xl font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-3xl">
+              Websites and AI digital workers, built to production.
+            </h3>
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              Through Meblost I&apos;ve delivered 5+ production applications for
+              3 active clients. I own every stage: the scope, the proposal, the
+              build and the deployment.
+            </p>
 
-          <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
-            {/* Pitch */}
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-accent-line bg-accent-soft px-3 py-1 text-[11px] font-medium tracking-wide text-accent-2">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-                In development
-              </span>
+            <ul className="mt-7 divide-y divide-line border-y border-line">
+              {FEATURES.map((feature, index) => (
+                <li key={feature} className="group flex gap-4 py-3 text-sm text-muted transition-colors duration-300 hover:text-ink">
+                  <span className="font-mono text-xs leading-5 text-accent-ink transition-transform duration-300 group-hover:translate-x-1">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
 
-              <h3 className="mt-5 text-2xl font-bold leading-tight text-ink sm:text-3xl">
-                An AI assistant your team can actually deploy
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                Most AI products stop at a demo. This one is being built for the
-                boring parts too — auth, permissions, evaluation, observability
-                and spend limits — so it holds up once real users arrive.
-              </p>
+            <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-8">
+              <a href="#contact" className="btn btn-primary group">
+                Start a project
+                <ArrowRight size={16} className="transition-transform duration-150 group-hover:translate-x-0.5" />
+              </a>
+              <a href="#projects" className="btn btn-secondary">
+                See related work
+              </a>
+            </div>
+          </div>
 
-              <ul className="mt-7 space-y-3">
-                {FEATURES.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-3 text-sm text-muted"
-                  >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent-line bg-accent-soft text-accent">
-                      <Check size={12} strokeWidth={3} />
-                    </span>
-                    {feature}
+          {/* Metrics + stack */}
+          <div className="grid grid-cols-2 gap-px">
+            {METRICS.map((metric) => (
+              <div key={metric.label} className="cell group flex flex-col justify-between gap-8 bg-surface p-6 sm:p-8">
+                <p className="label">{metric.label}</p>
+                <p className="text-4xl font-semibold tracking-[-0.04em] text-ink transition-transform duration-500 ease-(--ease-smooth) group-hover:-translate-y-1 sm:text-5xl">
+                  <CountUp value={metric.value} />
+                </p>
+              </div>
+            ))}
+            <div className="col-span-2 bg-sunken p-6 sm:p-8">
+              <p className="label">Built with</p>
+              <ul className="mt-4 flex flex-wrap gap-1.5">
+                {STACK.map((tech) => (
+                  <li key={tech} className="tag">
+                    {tech}
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <a
-                  href="#contact"
-                  className="btn-3d group inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-accent to-accent-2 px-7 py-3.5 text-sm font-semibold text-on-accent transition-shadow duration-300 hover:shadow-[0_16px_40px_-16px_var(--accent-glow)]"
-                >
-                  Join the waitlist
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </a>
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-2 rounded-xl border border-line bg-tint px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-300 hover:border-accent-line hover:bg-accent-soft"
-                >
-                  See related work
-                </a>
-              </div>
-            </div>
-
-            {/* Metrics panel */}
-            <div className="flex flex-col justify-center gap-4">
-              <div className="grid grid-cols-3 gap-3">
-                {METRICS.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="rounded-2xl border border-line bg-tint px-4 py-5 text-center transition-colors duration-300 hover:border-accent-line"
-                  >
-                    <p className="bg-linear-to-br from-accent to-accent-2 bg-clip-text text-xl font-bold text-transparent sm:text-2xl">
-                      {metric.value}
-                    </p>
-                    <p className="mt-1.5 text-[11px] leading-tight text-faint">
-                      {metric.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Stack strip */}
-              <div className="rounded-2xl border border-line bg-tint p-5">
-                <p className="text-[11px] font-medium uppercase tracking-widest text-faint">
-                  Built with
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Redis"].map(
-                    (tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-lg border border-line bg-panel/60 px-2.5 py-1 text-[11px] font-medium text-muted"
-                      >
-                        {tech}
-                      </span>
-                    )
-                  )}
-                </div>
-              </div>
             </div>
           </div>
         </div>

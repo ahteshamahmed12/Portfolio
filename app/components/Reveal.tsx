@@ -8,10 +8,10 @@ type Direction = "up" | "down" | "left" | "right" | "none";
    entrance on the compositor — no `will-change` needed up front,
    and no layout thrash on scroll. */
 const OFFSET: Record<Direction, string> = {
-  up: "translate3d(0, 22px, 0)",
-  down: "translate3d(0, -22px, 0)",
-  left: "translate3d(-26px, 0, 0)",
-  right: "translate3d(26px, 0, 0)",
+  up: "translate3d(0, 12px, 0)",
+  down: "translate3d(0, -12px, 0)",
+  left: "translate3d(-12px, 0, 0)",
+  right: "translate3d(12px, 0, 0)",
   none: "translate3d(0, 0, 0)",
 };
 
@@ -72,11 +72,12 @@ const Reveal = ({
     <Tag
       ref={ref as never}
       className={className}
+      data-shown={shown}
       style={{
         opacity: shown ? 1 : 0,
         transform: shown ? "translate3d(0, 0, 0)" : OFFSET[direction],
         transition: shown
-          ? `opacity 700ms cubic-bezier(0.23, 1, 0.32, 1) ${delay}ms, transform 700ms cubic-bezier(0.23, 1, 0.32, 1) ${delay}ms`
+          ? `opacity 500ms cubic-bezier(0.23, 1, 0.32, 1) ${delay}ms, transform 500ms cubic-bezier(0.23, 1, 0.32, 1) ${delay}ms`
           : "none",
       }}
     >

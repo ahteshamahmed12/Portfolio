@@ -1,132 +1,170 @@
-"use client";
-
-import { FolderGit2, ArrowUpRight, Code } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
 interface Project {
   title: string;
+  kind: string;
   blurb: string;
   stack: string[];
   href: string;
-  accent: string;
+  /* Key figures, shown only on the featured cell. */
+  highlights?: { value: string; label: string }[];
 }
 
 const GITHUB_URL = "https://github.com/ahteshamahmed12";
 
-/* PLACEHOLDER CONTENT — swap these for real repos. Links point at the
-   GitHub profile so nothing 404s in the meantime. */
+/* Featured project first, then the rest newest first (ordered by repo
+   creation date; the WhatsApp agent has no public repo, so it keeps
+   its CV position between the other two). */
+const FEATURED: Project = {
+  title: "Project Management SaaS",
+  kind: "Full-stack SaaS",
+  blurb:
+    "A Jira/Asana-style platform for planning projects, sprints and reporting, with a real-time Kanban board (drag-and-drop ordering and WebSocket notifications). FastAPI, PostgreSQL, Redis and Nginx are containerized with Docker Compose for one-command deployment.",
+  highlights: [
+    { value: "30+", label: "REST endpoints" },
+    { value: "10", label: "SQLAlchemy models" },
+    { value: "JWT", label: "Auth + role-based access" },
+    { value: "Live", label: "WebSocket Kanban board" },
+  ],
+  stack: ["FastAPI", "React", "TypeScript", "PostgreSQL", "Redis", "Docker"],
+  href: `${GITHUB_URL}/project-managment-system-Saas`,
+};
+
 const PROJECTS: Project[] = [
   {
-    title: "AI Voice Assistant",
+    title: "AI Code Review Assistant",
+    kind: "AI developer tool",
     blurb:
-      "Realtime voice agent with streaming STT/TTS, barge-in handling and tool calling over a FastAPI backend.",
-    stack: ["Python", "FastAPI", "OpenAI", "WebRTC"],
-    href: GITHUB_URL,
-    accent: "from-accent to-accent-2",
+      "A mentor-style review tool that takes developers through goal → architecture → implementation → tests, and ends with a production-readiness score.",
+    stack: ["Claude API", "Prompt Engineering"],
+    href: `${GITHUB_URL}/AI-code-Assistant`,
   },
   {
-    title: "RAG Knowledge Platform",
+    title: "WhatsApp AI Booking Agent",
+    kind: "Agentic AI",
     blurb:
-      "Ingestion-to-answer pipeline with chunking, embedding and hybrid retrieval served behind a streaming chat API.",
-    stack: ["Next.js", "PostgreSQL", "pgvector", "Claude SDK"],
+      "A tool-using Claude agent on the WhatsApp Business Cloud API that books hospital appointments and writes confirmed bookings straight to Postgres. A pgvector RAG pipeline and Redis session memory keep context across multi-turn conversations.",
+    stack: ["Claude Agent", "FastAPI", "Supabase", "pgvector", "Redis"],
+    // No public repo yet, so this links to the profile instead of a 404.
     href: GITHUB_URL,
-    accent: "from-accent-2 to-accent",
   },
   {
-    title: "Agent Workflow Engine",
+    title: "Todo Chatbot with MCP",
+    kind: "AI backend",
     blurb:
-      "Durable multi-step agent runs with retries, human-in-the-loop checkpoints and per-step observability.",
-    stack: ["TypeScript", "Node.js", "Redis", "Docker"],
-    href: GITHUB_URL,
-    accent: "from-accent to-accent-2",
-  },
-  {
-    title: "Analytics Dashboard",
-    blurb:
-      "Product analytics surface with role-based access, server-side aggregation and sub-second chart filtering.",
-    stack: ["Next.js", "TypeScript", "Prisma", "Tailwind"],
-    href: GITHUB_URL,
-    accent: "from-accent-2 to-accent",
+      "A chatbot backend built on the Model Context Protocol, with pluggable OpenAI/Gemini providers and WebSocket streaming.",
+    stack: ["FastAPI", "SQLModel", "MCP", "OpenAI", "Gemini"],
+    href: `${GITHUB_URL}/hackathon2-phase3`,
   },
 ];
 
+const Stack = ({ items }: { items: string[] }) => (
+  <ul className="flex flex-wrap gap-1.5">
+    {items.map((tech) => (
+      <li key={tech} className="tag">
+        {tech}
+      </li>
+    ))}
+  </ul>
+);
+
 const Projects = () => (
-  <section id="projects" className="relative scroll-mt-24 px-6 py-24">
+  <section id="projects" className="scroll-mt-16 px-6 py-20 sm:py-28">
     <div className="mx-auto max-w-6xl">
       <SectionHeading
-        eyebrow="Featured Work"
-        icon={FolderGit2}
-        title="Things I've"
-        highlight="shipped"
-        description="AI products and full-stack systems built end to end — from interface to inference."
+        index="05"
+        eyebrow="Projects"
+        title="Selected work"
+        description="AI products and full-stack systems, built end to end from the interface to the inference."
       />
 
-      <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2">
-        {PROJECTS.map((project, index) => (
-          <Reveal key={project.title} delay={index * 90} as="article">
+      <Reveal delay={60} className="mt-12">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {/* Featured: wide cell */}
+          <a
+            href={FEATURED.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cell tilt group grid grid-cols-1 gap-8 overflow-hidden rounded-2xl border border-line bg-surface bg-[radial-gradient(ellipse_at_bottom_right,var(--raised),var(--surface)_55%)] p-7 hover:border-line-strong sm:p-10 md:col-span-3 lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="lg:col-span-7">
+              <p className="label">
+                <span className="text-accent-ink">01</span> · Featured · {FEATURED.kind}
+              </p>
+              <h3 className="pop mt-4 flex items-start gap-2 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+                {FEATURED.title}
+                <ArrowUpRight
+                  size={22}
+                  className="mt-1.5 shrink-0 text-faint transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-ink"
+                />
+              </h3>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+                {FEATURED.blurb}
+              </p>
+              <div className="mt-6">
+                <Stack items={FEATURED.stack} />
+              </div>
+            </div>
+
+            <dl className="pop grid grid-cols-2 self-end overflow-hidden rounded-xl border-l border-t border-line lg:col-span-5">
+              {FEATURED.highlights?.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex flex-col-reverse justify-end gap-1 border-b border-r border-line bg-canvas/40 p-4 sm:p-5"
+                >
+                  <dt className="font-mono text-xs text-faint">{item.label}</dt>
+                  <dd className="text-2xl font-semibold tracking-[-0.03em] text-ink">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </a>
+
+          {/* Remaining projects */}
+          {PROJECTS.map((project, index) => (
             <a
+              key={project.title}
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel/60 p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-line hover:shadow-[0_20px_50px_-24px_var(--accent-glow)]"
+              className="cell tilt group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-7 hover:border-line-strong"
             >
-              {/* Gradient wash that fades in on hover */}
-              <span
-                className={`pointer-events-none absolute inset-0 bg-linear-to-br ${project.accent} opacity-0 transition-opacity duration-500 group-hover:opacity-[0.07]`}
-              />
-              {/* Top hairline highlight */}
-              <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-edge to-transparent" />
-
-              <div className="relative flex items-start justify-between gap-4">
-                <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br ${project.accent} text-on-accent shadow-[0_8px_24px_-10px_var(--accent-glow)]`}
-                >
-                  <Code size={19} />
-                </span>
+              <div className="flex items-center justify-between gap-4">
+                <p className="label">
+                  <span className="text-accent-ink">{String(index + 2).padStart(2, "0")}</span> · {project.kind}
+                </p>
                 <ArrowUpRight
                   size={18}
-                  className="mt-1 text-faint transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                  className="shrink-0 text-faint transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-ink"
                 />
               </div>
-
-              <h3 className="relative mt-6 text-lg font-semibold text-ink transition-colors duration-300 group-hover:text-accent-2">
+              <h3 className="pop mt-4 text-xl font-semibold tracking-[-0.02em] text-ink">
                 {project.title}
               </h3>
-              <p className="relative mt-2.5 flex-1 text-sm leading-relaxed text-muted">
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
                 {project.blurb}
               </p>
-
-              <div className="relative mt-6 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-line bg-tint px-2.5 py-1 text-[11px] font-medium tracking-wide text-muted transition-colors duration-300 group-hover:border-accent-line/60 group-hover:text-accent-2"
-                  >
-                    {tech}
-                  </span>
-                ))}
+              <div className="mt-6">
+                <Stack items={project.stack} />
               </div>
             </a>
-          </Reveal>
-        ))}
-      </div>
+          ))}
+        </div>
+      </Reveal>
 
-      <Reveal delay={120} className="mt-12 flex justify-center">
+      <div className="mt-8 flex justify-end">
         <a
           href={GITHUB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-3d group inline-flex items-center gap-2 rounded-xl border border-line bg-tint px-7 py-3.5 text-sm font-semibold text-ink transition-colors duration-300 hover:border-accent-line hover:bg-accent-soft"
+          className="link inline-flex items-center gap-1 font-mono text-sm"
         >
-          <Code size={17} className="text-accent transition-transform duration-300 group-hover:scale-110" />
-          See all on GitHub
-          <ArrowUpRight
-            size={16}
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
+          All repositories on GitHub <ArrowUpRight size={14} />
         </a>
-      </Reveal>
+      </div>
     </div>
   </section>
 );

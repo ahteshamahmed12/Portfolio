@@ -1,94 +1,91 @@
-"use client";
-
-import { Award, ExternalLink, BadgeCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
-interface Certificate {
+interface Credential {
   title: string;
+  kind: string;
   issuer: string;
-  year: string;
-  href: string;
+  status: string;
+  location: string;
+  current?: boolean;
+  /* Optional public verification URL. Rows without one render as
+     plain text rather than links to nowhere. */
+  href?: string;
 }
 
-/* PLACEHOLDER CONTENT — replace titles, issuers, years and credential
-   links with the real ones. Nothing here is verifiable yet. */
-const CERTIFICATES: Certificate[] = [
+const CREDENTIALS: Credential[] = [
   {
-    title: "Deep Learning Specialization",
-    issuer: "DeepLearning.AI",
-    year: "2026",
-    href: "#certificate",
+    title: "Agentic AI Engineering Certification",
+    kind: "Certification",
+    issuer: "GIAIC · Panaversity",
+    status: "In progress",
+    location: "Karachi",
+    current: true,
   },
   {
-    title: "Machine Learning with Python",
-    issuer: "IBM",
-    year: "2025",
-    href: "#certificate",
+    title: "Bachelor of Business & Information Technology (BBIT)",
+    kind: "Degree",
+    issuer: "Virtual University of Pakistan",
+    status: "6th semester",
+    location: "Pakistan",
+    current: true,
   },
-  {
-    title: "Full-Stack Web Development",
-    issuer: "Meta",
-    year: "2024",
-    href: "#certificate",
-  },
-  {
-    title: "Python ",
-    issuer: "CCAA",
-    year: "2023",
-    href: "#certificate",
-  },
-  
 ];
 
 const Certificate = () => (
-  <section id="certificate" className="relative scroll-mt-24 px-6 py-24">
+  <section id="certificate" className="scroll-mt-16 px-6 py-20 sm:py-28">
     <div className="mx-auto max-w-6xl">
       <SectionHeading
-        eyebrow="Credentials"
-        icon={Award}
-        title="Certifications &"
-        highlight="learning"
-        description="Structured programmes I've completed alongside building in production."
+        index="06"
+        eyebrow="Education"
+        title="Education & credentials"
+        description="Formal study and structured programmes, alongside building in production."
       />
 
-      <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {CERTIFICATES.map((certificate, index) => (
-          <Reveal key={certificate.title} delay={index * 80}>
-            <a
-              href={certificate.href}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel/60 p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent-line hover:shadow-[0_18px_44px_-24px_var(--accent-glow)]"
-            >
-              <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-edge to-transparent" />
-
-              <div className="flex items-start justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent-line bg-accent-soft text-accent-2 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
-                  <Award size={19} />
-                </span>
-                <span className="rounded-lg border border-line bg-tint px-2 py-0.5 text-[11px] font-medium text-faint">
-                  {certificate.year}
-                </span>
-              </div>
-
-              <h3 className="mt-5 text-sm font-semibold leading-snug text-ink transition-colors duration-300 group-hover:text-accent-2">
-                {certificate.title}
-              </h3>
-              <p className="mt-1.5 flex items-center gap-1.5 text-xs text-muted">
-                <BadgeCheck size={13} className="shrink-0 text-accent" />
-                {certificate.issuer}
+      <ul className="mt-12">
+        {CREDENTIALS.map((credential, index) => (
+          <Reveal
+            key={credential.title}
+            as="li"
+            delay={index * 60}
+            className="group grid grid-cols-1 gap-3 border-b border-line py-7 first:pt-4 md:grid-cols-12 md:gap-8"
+          >
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 md:col-span-3 md:flex-col md:items-start md:gap-1.5">
+              <p className="flex items-center gap-2 font-mono text-sm text-ink">
+                {credential.current && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                )}
+                {credential.status}
               </p>
+              <p className="font-mono text-xs text-faint">
+                {credential.kind} · {credential.location}
+              </p>
+            </div>
 
-              <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-faint transition-colors duration-300 group-hover:text-accent-2">
-                View credential
-                <ExternalLink
-                  size={12}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </span>
-            </a>
+            <div className="md:col-span-9">
+              <h3 className="text-xl font-semibold tracking-[-0.02em] text-ink transition-transform duration-500 ease-(--ease-smooth) group-hover:translate-x-1.5">
+                {credential.href ? (
+                  <a
+                    href={credential.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link inline-flex items-center gap-1.5"
+                  >
+                    {credential.title}
+                    <ArrowUpRight size={16} />
+                  </a>
+                ) : (
+                  credential.title
+                )}
+              </h3>
+              <p className="mt-1 text-base font-medium text-accent-ink">
+                {credential.issuer}
+              </p>
+            </div>
           </Reveal>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 );
